@@ -168,16 +168,18 @@ def factor(n):
 
 
 def main():
-    names = os.listdir('/input')
+    in_dir = os.environ.get('MAKEFUN_INPUT_DIR') or '/input'
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR') or '/output'
+    names = os.listdir(in_dir)
     name = names[0]
-    with open('/input/' + name, 'rb') as fh:
+    with open(in_dir + '/' + name, 'rb') as fh:
         data = fh.read()
     nums = list(map(int, data.split()))
     n = nums[0]
     xs = nums[1:1 + n]
     lines = [' '.join(map(str, factor(x))) for x in xs]
     out_name = name[:-3] + '.out' if name.endswith('.in') else name + '.out'
-    with open('/output/' + out_name, 'w') as fh:
+    with open(out_dir + '/' + out_name, 'w') as fh:
         fh.write('\n'.join(lines))
         fh.write('\n')
 
